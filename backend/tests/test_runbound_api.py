@@ -5,7 +5,7 @@ Tests: Auth (register, login, me), Runs (create, list), Territories (list, mine)
 import pytest
 import requests
 import os
-import time
+import uuid
 
 # Use public URL for testing
 BASE_URL = os.environ.get('EXPO_PUBLIC_BACKEND_URL', '').rstrip('/')
@@ -23,15 +23,18 @@ def api_client():
 @pytest.fixture
 def test_user_1(api_client):
     """Create and return first test user with token"""
-    email = f"test_user_1_{int(time.time())}@runbound.test"
+    unique_id = str(uuid.uuid4())[:8]
+    email = f"test_user_1_{unique_id}@runbound.test"
     password = "testpass123"
-    username = f"TestRunner1_{int(time.time())}"
+    username = f"TestRunner1_{unique_id}"
     
     response = api_client.post(f"{BASE_URL}/api/auth/register", json={
         "email": email,
         "password": password,
         "username": username
     })
+    if response.status_code != 200:
+        print(f"User 1 registration failed: {response.status_code} - {response.json()}")
     assert response.status_code == 200
     data = response.json()
     return {
@@ -46,15 +49,18 @@ def test_user_1(api_client):
 @pytest.fixture
 def test_user_2(api_client):
     """Create and return second test user with token"""
-    email = f"test_user_2_{int(time.time())}@runbound.test"
+    unique_id = str(uuid.uuid4())[:8]
+    email = f"test_user_2_{unique_id}@runbound.test"
     password = "testpass456"
-    username = f"TestRunner2_{int(time.time())}"
+    username = f"TestRunner2_{unique_id}"
     
     response = api_client.post(f"{BASE_URL}/api/auth/register", json={
         "email": email,
         "password": password,
         "username": username
     })
+    if response.status_code != 200:
+        print(f"User 2 registration failed: {response.status_code} - {response.json()}")
     assert response.status_code == 200
     data = response.json()
     return {
