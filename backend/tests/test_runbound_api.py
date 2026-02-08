@@ -90,11 +90,12 @@ class TestAuth:
     
     def test_register_success(self, api_client):
         """Test user registration with valid data"""
-        email = f"newuser_{int(time.time())}@test.com"
+        unique_id = str(uuid.uuid4())[:8]
+        email = f"newuser_{unique_id}@test.com"
         response = api_client.post(f"{BASE_URL}/api/auth/register", json={
             "email": email,
             "password": "password123",
-            "username": f"newuser_{int(time.time())}"
+            "username": f"newuser_{unique_id}"
         })
         assert response.status_code == 200
         data = response.json()
