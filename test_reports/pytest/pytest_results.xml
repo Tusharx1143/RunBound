@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="9" failures="0" skipped="0" tests="21" time="2.134" timestamp="2026-02-08T09:40:56.283686+00:00" hostname="agent-env-25074d4c-cec8-4076-a8f9-1f36a93ccd36"><testcase classname="tests.test_runbound_api.TestHealth" name="test_health_check" time="0.103" /><testcase classname="tests.test_runbound_api.TestAuth" name="test_register_success" time="0.284" /><testcase classname="tests.test_runbound_api.TestAuth" name="test_register_duplicate_email" time="0.273" /><testcase classname="tests.test_runbound_api.TestAuth" name="test_register_duplicate_username" time="0.272" /><testcase classname="tests.test_runbound_api.TestAuth" name="test_login_success" time="0.035"><error message="failed on setup with &quot;assert 400 == 200&#10; +  where 400 = &lt;Response [400]&gt;.status_code&quot;">tests/test_runbound_api.py:35: in test_user_1
+    assert response.status_code == 200
+E   assert 400 == 200
+E    +  where 400 = &lt;Response [400]&gt;.status_code</error></testcase><testcase classname="tests.test_runbound_api.TestAuth" name="test_login_invalid_password" time="0.036"><error message="failed on setup with &quot;assert 400 == 200&#10; +  where 400 = &lt;Response [400]&gt;.status_code&quot;">tests/test_runbound_api.py:35: in test_user_1
+    assert response.status_code == 200
+E   assert 400 == 200
+E    +  where 400 = &lt;Response [400]&gt;.status_code</error></testcase><testcase classname="tests.test_runbound_api.TestAuth" name="test_login_nonexistent_user" time="0.036" /><testcase classname="tests.test_runbound_api.TestAuth" name="test_get_me_authenticated" time="0.036"><error message="failed on setup with &quot;assert 400 == 200&#10; +  where 400 = &lt;Response [400]&gt;.status_code&quot;">tests/test_runbound_api.py:35: in test_user_1
+    assert response.status_code == 200
+E   assert 400 == 200
+E    +  where 400 = &lt;Response [400]&gt;.status_code</error></testcase><testcase classname="tests.test_runbound_api.TestAuth" name="test_get_me_no_token" time="0.036" /><testcase classname="tests.test_runbound_api.TestAuth" name="test_get_me_invalid_token" time="0.037" /><testcase classname="tests.test_runbound_api.TestRuns" name="test_create_run_success" time="0.041"><error message="failed on setup with &quot;assert 400 == 200&#10; +  where 400 = &lt;Response [400]&gt;.status_code&quot;">tests/test_runbound_api.py:35: in test_user_1
+    assert response.status_code == 200
+E   assert 400 == 200
+E    +  where 400 = &lt;Response [400]&gt;.status_code</error></testcase><testcase classname="tests.test_runbound_api.TestRuns" name="test_create_run_insufficient_points" time="0.031"><error message="failed on setup with &quot;assert 400 == 200&#10; +  where 400 = &lt;Response [400]&gt;.status_code&quot;">tests/test_runbound_api.py:35: in test_user_1
+    assert response.status_code == 200
+E   assert 400 == 200
+E    +  where 400 = &lt;Response [400]&gt;.status_code</error></testcase><testcase classname="tests.test_runbound_api.TestRuns" name="test_create_run_no_auth" time="0.035" /><testcase classname="tests.test_runbound_api.TestRuns" name="test_get_runs_authenticated" time="0.038"><error message="failed on setup with &quot;assert 400 == 200&#10; +  where 400 = &lt;Response [400]&gt;.status_code&quot;">tests/test_runbound_api.py:35: in test_user_1
+    assert response.status_code == 200
+E   assert 400 == 200
+E    +  where 400 = &lt;Response [400]&gt;.status_code</error></testcase><testcase classname="tests.test_runbound_api.TestRuns" name="test_get_runs_no_auth" time="0.035" /><testcase classname="tests.test_runbound_api.TestTerritories" name="test_get_all_territories" time="0.035"><error message="failed on setup with &quot;assert 400 == 200&#10; +  where 400 = &lt;Response [400]&gt;.status_code&quot;">tests/test_runbound_api.py:35: in test_user_1
+    assert response.status_code == 200
+E   assert 400 == 200
+E    +  where 400 = &lt;Response [400]&gt;.status_code</error></testcase><testcase classname="tests.test_runbound_api.TestTerritories" name="test_get_my_territories" time="0.038"><error message="failed on setup with &quot;assert 400 == 200&#10; +  where 400 = &lt;Response [400]&gt;.status_code&quot;">tests/test_runbound_api.py:35: in test_user_1
+    assert response.status_code == 200
+E   assert 400 == 200
+E    +  where 400 = &lt;Response [400]&gt;.status_code</error></testcase><testcase classname="tests.test_runbound_api.TestTerritories" name="test_get_my_territories_no_auth" time="0.034" /><testcase classname="tests.test_runbound_api.TestTerritoryOverlap" name="test_territory_overlap_reduces_area" time="0.078"><error message="failed on setup with &quot;assert 400 == 200&#10; +  where 400 = &lt;Response [400]&gt;.status_code&quot;">tests/test_runbound_api.py:35: in test_user_1
+    assert response.status_code == 200
+E   assert 400 == 200
+E    +  where 400 = &lt;Response [400]&gt;.status_code</error></testcase><testcase classname="tests.test_runbound_api.TestLeaderboard" name="test_get_leaderboard" time="0.322" /><testcase classname="tests.test_runbound_api.TestLeaderboard" name="test_leaderboard_no_auth_required" time="0.036" /></testsuite></testsuites>
