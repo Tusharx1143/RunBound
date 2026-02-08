@@ -25,7 +25,7 @@ client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ.get('DB_NAME', 'runbound')]
 
 # JWT config
-JWT_SECRET = os.environ.get('JWT_SECRET', 'runbound-mvp-secret-key-2024')
+JWT_SECRET = os.environ.get('JWT_SECRET', 'runbound-mvp-secret-key-2024-secure-32b')
 JWT_ALGORITHM = 'HS256'
 JWT_EXPIRY_DAYS = 7
 BUFFER_METERS = 15  # Territory buffer width in meters
