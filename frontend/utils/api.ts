@@ -1,32 +1,117 @@
-const BACKEND_URL = process.env.EXPO_PUBLIC_BACKEND_URL || '';
+/**
+ * RunBound API Client
+ * Handles authenticated requests to the Firebase backend
+ */
 
-let authToken: string | null = null;
+import { auth, API_BASE_URL } from './firebaseConfig';
 
-export function setAuthToken(token: string | null) {
-  authToken = token;
+export interface ApiResponse<T = any> {
+  data?: T;
+  error?: string;
 }
 
-async function request(method: string, path: string, body?: any) {
-  const url = `${BACKEND_URL}/api${path}`;
-  const headers: Record<string, string> = {
-    'Content-Type': 'application/json',
-  };
-  if (authToken) {
-    headers['Authorization'] = `Bearer ${authToken}`;
-  }
-
+/**
+ * Make an authenticated API request
+ */
+export async function makeAuthenticatedRequest<T = any>(
+  endpoint: string,
+  options: RequestInit = {}
+): Promise<T> {
   try {
-    const res = await fetch(url, {
-      method,
-      headers,
-      body: body ? JSON.stringify(body) : undefined,
+    const user = auth.currentUser;
+    
+    if (!user) {
+      throw new Error('Not authenticated');
+    }
+    
+    // Get fresh ID token
+    const token = await user.getIdToken();
+    
+    const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+      ...options,
+      headers: {
+        ...options.headers,
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
     });
-    const data = await res.json();
-    return { ok: res.ok, status: res.status, data };
-  } catch (e: any) {
-    return { ok: false, status: 0, data: { detail: e.message || 'Network error' } };
+    
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({ detail: response.statusText }));
+      throw new Error(errorData.detail || `API error: ${response.statusText}`);
+    }
+    
+    return await response.json();
+  } catch (error) {
+    console.error(`API request failed for ${endpoint}:`, error);
+    throw error;
   }
 }
 
-export const apiGet = (path: string) => request('GET', path);
-export const apiPost = (path: string, body?: any) => request('POST', path, body);
+/**
+ * Make a public API request (no auth required)
+ */
+export async function makePublicRequest<T = any>(
+  endpoint: string,
+  options: RequestInit = {}
+): Promise<T> {
+  try {
+    const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+      ...options,
+      headers: {
+        ...options.headers,
+        'Content-Type': 'application/json',
+      },
+    });
+    
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({ detail: response.statusText }));
+      throw new Error(errorData.detail || `API error: ${response.statusText}`);
+    }
+    
+    return await response.json();
+  } catch (error) {
+    console.error(`Public API request failed for ${endpoint}:`, error);
+    throw error;
+  }
+}
+
+// ─── API Endpoints ───
+
+export const api = {
+  // Health check
+  health: () => makePublicRequest('/health'),
+  
+  // Auth
+  register: async (username: string, email: string, password: string) => {
+    const user = auth.currentUser;
+    if (!user) throw new Error('Firebase auth failed');
+    
+    const token = await user.getIdToken();
+    return makeAuthenticatedRequest('/auth/register', {
+      method: 'POST',
+      body: JSON.stringify({ username, email, password }),
+    });
+  },
+  
+  getCurrentUser: () => makeAuthenticatedRequest('/auth/me'),
+  
+  // Runs
+  submitRun: (points: Array<{ lat: number; lng: number; timestamp?: string }>) =>
+    makeAuthenticatedRequest('/runs', {
+      method: 'POST',
+      body: JSON.stringify({ points }),
+    }),
+  
+  getUserRuns: () => makeAuthenticatedRequest('/runs'),
+  
+  // Territories
+  getAllTerritories: () => makePublicRequest('/territories'),
+  
+  getUserTerritories: () => makeAuthenticatedRequest('/territories/mine'),
+  
+  // Leaderboard
+  getLeaderboard: () => makePublicRequest('/leaderboard'),
+};
+
+export default api;
