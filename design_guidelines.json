@@ -1,0 +1,177 @@
+{
+  "project_name": "RunBound",
+  "design_philosophy": {
+    "theme": "Tactical Dark Mode",
+    "core_principles": [
+      "Correctness > Aesthetics",
+      "Data over Decoration",
+      "High Contrast for Outdoor Visibility",
+      "Minimalist HUD"
+    ],
+    "mood": "Military GPS / Tactical Ops / Night Runner"
+  },
+  "typography": {
+    "font_family_primary": "System",
+    "font_family_code": "System Monospace",
+    "scale": {
+      "xs": 12,
+      "sm": 14,
+      "base": 16,
+      "lg": 18,
+      "xl": 20,
+      "2xl": 24,
+      "3xl": 30,
+      "4xl": 36
+    },
+    "weights": {
+      "regular": "400",
+      "medium": "500",
+      "bold": "700",
+      "black": "900"
+    }
+  },
+  "colors": {
+    "palette": {
+      "background": "#09090b",
+      "surface": "#18181b",
+      "surface_highlight": "#27272a",
+      "text_primary": "#f4f4f5",
+      "text_secondary": "#a1a1aa",
+      "text_muted": "#71717a",
+      "border": "#27272a",
+      "primary": "#007AFF",
+      "primary_foreground": "#FFFFFF",
+      "destructive": "#FF3B30",
+      "success": "#34C759",
+      "warning": "#FFCC00"
+    },
+    "gameplay": {
+      "own_territory_fill": "rgba(0, 122, 255, 0.2)",
+      "own_territory_stroke": "#007AFF",
+      "enemy_territory_fill": "rgba(113, 113, 122, 0.15)",
+      "enemy_territory_stroke": "#71717a",
+      "active_path_stroke": "#FF3B30",
+      "gps_accuracy_circle": "rgba(52, 199, 89, 0.1)"
+    }
+  },
+  "spacing": {
+    "xs": 4,
+    "sm": 8,
+    "md": 16,
+    "lg": 24,
+    "xl": 32,
+    "2xl": 48
+  },
+  "layout": {
+    "border_radius": {
+      "sm": 6,
+      "md": 8,
+      "lg": 12,
+      "xl": 20,
+      "full": 9999
+    },
+    "safe_area_padding": true
+  },
+  "components": {
+    "Button": {
+      "base_style": {
+        "height": 48,
+        "borderRadius": 8,
+        "justifyContent": "center",
+        "alignItems": "center",
+        "paddingHorizontal": 16
+      },
+      "variants": {
+        "primary": {
+          "backgroundColor": "#007AFF"
+        },
+        "secondary": {
+          "backgroundColor": "#27272a"
+        },
+        "destructive": {
+          "backgroundColor": "#FF3B30"
+        },
+        "ghost": {
+          "backgroundColor": "transparent"
+        }
+      },
+      "text_style": {
+        "fontWeight": "600",
+        "fontSize": 16,
+        "color": "#FFFFFF"
+      }
+    },
+    "Card": {
+      "style": {
+        "backgroundColor": "#18181b",
+        "borderRadius": 12,
+        "borderWidth": 1,
+        "borderColor": "#27272a",
+        "padding": 16
+      }
+    },
+    "Input": {
+      "style": {
+        "height": 44,
+        "backgroundColor": "#09090b",
+        "borderWidth": 1,
+        "borderColor": "#27272a",
+        "borderRadius": 8,
+        "paddingHorizontal": 12,
+        "color": "#f4f4f5",
+        "fontSize": 16
+      }
+    },
+    "MapOverlay": {
+      "style": {
+        "position": "absolute",
+        "backgroundColor": "rgba(9, 9, 11, 0.8)",
+        "borderRadius": 8,
+        "padding": 8,
+        "backdropFilter": "blur(10px)"
+      }
+    }
+  },
+  "icons": {
+    "library": "@expo/vector-icons",
+    "family": "Ionicons",
+    "mapping": {
+      "menu": "menu-outline",
+      "close": "close-outline",
+      "location": "navigate-outline",
+      "play": "play",
+      "stop": "stop",
+      "layers": "layers-outline",
+      "user": "person-outline",
+      "settings": "settings-outline",
+      "leaderboard": "trophy-outline",
+      "simulation": "cube-outline"
+    }
+  },
+  "motion": {
+    "duration": {
+      "fast": 200,
+      "normal": 300
+    },
+    "native_driver": true
+  },
+  "instructions_to_main_agent": [
+    "Use StyleSheet.create for all styles.",
+    "Do NOT use Tailwind classes (e.g., className='p-4') as NativeWind is not installed.",
+    "Follow the 'Container' pattern: SafeAreaView -> View (Layout) -> Components.",
+    "Ensure all text has an explicit color defined (default to white/grey in dark mode).",
+    "Map implementation: Use react-native-maps or WebView Leaflet as per technical constraints, but apply the 'Dark Mode' tile styling if possible.",
+    "For the 'GPS Simulation Mode', overlay a prominent red banner or border to indicate test mode.",
+    "Territory Polygons: Use 'fillColor' and 'strokeColor' props on MapPolygon components matching the `colors.gameplay` palette.",
+    "Leaderboard: Use a FlatList with the 'Card' style for each item."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy",
+    "You MUST NOT apply universal transition. Eg: `transition: all`. This results in breaking transforms.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Main agent relies on these image URLs. Missing categories = main agent will use placeholder text which is FORBIDDEN"
+  ]
+}
