@@ -1,5 +1,5 @@
 import React, { useState, useCallback } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, FlatList, ActivityIndicator, RefreshControl } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, FlatList, ActivityIndicator, RefreshControl, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -76,68 +76,105 @@ export default function ProfileScreen() {
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <View style={styles.header}>
-        <View style={styles.avatar}>
-          <Ionicons name="person" size={32} color="#007AFF" />
-        </View>
-        <View style={styles.headerInfo}>
-          <Text testID="profile-username" style={styles.username}>{user?.username}</Text>
-          <Text style={styles.email}>{user?.email}</Text>
-        </View>
-        <TouchableOpacity testID="logout-btn" style={styles.logoutBtn} onPress={handleLogout}>
-          <Ionicons name="log-out-outline" size={22} color="#FF3B30" />
-        </TouchableOpacity>
-      </View>
-
-      {/* Stats */}
-      <View style={styles.statsRow}>
-        <View testID="stat-area" style={styles.statCard}>
-          <Ionicons name="map" size={20} color="#007AFF" />
-          <Text style={styles.statValue}>{formatArea(myArea)}</Text>
-          <Text style={styles.statLabel}>Total Area</Text>
-        </View>
-        <View testID="stat-territories" style={styles.statCard}>
-          <Ionicons name="layers" size={20} color="#34C759" />
-          <Text style={styles.statValue}>{myTerritories}</Text>
-          <Text style={styles.statLabel}>Territories</Text>
-        </View>
-        <View testID="stat-runs" style={styles.statCard}>
-          <Ionicons name="footsteps" size={20} color="#FFCC00" />
-          <Text style={styles.statValue}>{runs.length}</Text>
-          <Text style={styles.statLabel}>Runs</Text>
-        </View>
-      </View>
-
-      {/* Run History */}
-      <Text style={styles.sectionTitle}>Run History</Text>
-      {runs.length === 0 ? (
-        <View style={styles.emptyContainer}>
-          <Text style={styles.emptyText}>No runs yet. Go claim some territory!</Text>
-        </View>
-      ) : (
-        <FlatList
-          testID="run-history-list"
-          data={runs}
-          keyExtractor={(item) => item.id}
-          contentContainerStyle={styles.listContent}
-          refreshControl={
-            <RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); loadData(); }} tintColor="#007AFF" />
-          }
-          renderItem={({ item }) => (
-            <View testID={`run-${item.id}`} style={styles.runCard}>
-              <View style={styles.runIcon}>
-                <Ionicons name="navigate" size={18} color="#007AFF" />
-              </View>
-              <View style={styles.runInfo}>
-                <Text style={styles.runDate}>{formatDate(item.started_at)}</Text>
-                <Text style={styles.runArea}>
-                  {item.area_sqm ? `${Math.round(item.area_sqm)} m²` : 'No territory'}
-                </Text>
+      <FlatList
+        testID="profile-scroll"
+        data={runs}
+        keyExtractor={(item) => item.id}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); loadData(); }} tintColor="#007AFF" />
+        }
+        ListHeaderComponent={
+          <>
+            {/* Profile Banner */}
+            <View style={styles.bannerWrap}>
+              <Image
+                source={{ uri: 'https://images.unsplash.com/photo-1571008887538-b36bb32f4571?w=800&h=250&fit=crop&crop=center' }}
+                style={styles.bannerImage}
+              />
+              <View style={styles.bannerOverlay} />
+              <View style={styles.bannerContent}>
+                <View style={styles.avatarLarge}>
+                  <Text style={styles.avatarText}>{user?.username?.charAt(0)?.toUpperCase()}</Text>
+                </View>
+                <View style={styles.bannerInfo}>
+                  <Text testID="profile-username" style={styles.username}>{user?.username}</Text>
+                  <Text style={styles.email}>{user?.email}</Text>
+                </View>
+                <TouchableOpacity testID="logout-btn" style={styles.logoutBtn} onPress={handleLogout}>
+                  <Ionicons name="log-out-outline" size={20} color="#FF3B30" />
+                </TouchableOpacity>
               </View>
             </View>
-          )}
-        />
-      )}
+
+            {/* Stats Grid */}
+            <View style={styles.statsGrid}>
+              <View testID="stat-area" style={styles.statCard}>
+                <View style={[styles.statIconWrap, { backgroundColor: 'rgba(0,122,255,0.12)' }]}>
+                  <Ionicons name="map" size={22} color="#007AFF" />
+                </View>
+                <Text style={styles.statValue}>{formatArea(myArea)}</Text>
+                <Text style={styles.statLabel}>Total Area</Text>
+              </View>
+              <View testID="stat-territories" style={styles.statCard}>
+                <View style={[styles.statIconWrap, { backgroundColor: 'rgba(52,199,89,0.12)' }]}>
+                  <Ionicons name="layers" size={22} color="#34C759" />
+                </View>
+                <Text style={styles.statValue}>{myTerritories}</Text>
+                <Text style={styles.statLabel}>Territories</Text>
+              </View>
+              <View testID="stat-runs" style={styles.statCard}>
+                <View style={[styles.statIconWrap, { backgroundColor: 'rgba(255,204,0,0.12)' }]}>
+                  <Ionicons name="footsteps" size={22} color="#FFCC00" />
+                </View>
+                <Text style={styles.statValue}>{runs.length}</Text>
+                <Text style={styles.statLabel}>Runs</Text>
+              </View>
+            </View>
+
+            {/* Motivational Card */}
+            {runs.length === 0 && (
+              <View style={styles.motivCard}>
+                <Image
+                  source={{ uri: 'https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=400&h=200&fit=crop' }}
+                  style={styles.motivImage}
+                />
+                <View style={styles.motivContent}>
+                  <Text style={styles.motivTitle}>Ready to Conquer?</Text>
+                  <Text style={styles.motivSub}>Head to the Map tab and start running to claim your first territory!</Text>
+                </View>
+              </View>
+            )}
+
+            {/* Section Header */}
+            {runs.length > 0 && (
+              <View style={styles.sectionHeader}>
+                <Ionicons name="time-outline" size={18} color="#a1a1aa" />
+                <Text style={styles.sectionTitle}>Run History</Text>
+              </View>
+            )}
+          </>
+        }
+        renderItem={({ item, index }) => (
+          <View testID={`run-${item.id}`} style={styles.runCard}>
+            <View style={[styles.runBadge, { backgroundColor: index === 0 ? 'rgba(0,122,255,0.12)' : 'rgba(39,39,42,0.5)' }]}>
+              <Ionicons name="navigate" size={18} color={index === 0 ? '#007AFF' : '#71717a'} />
+            </View>
+            <View style={styles.runInfo}>
+              <Text style={styles.runDate}>{formatDate(item.started_at)}</Text>
+              <Text style={styles.runArea}>
+                {item.area_sqm ? `Claimed ${Math.round(item.area_sqm)} m²` : 'No territory created'}
+              </Text>
+            </View>
+            {item.area_sqm && (
+              <View style={styles.runAreaBadge}>
+                <Text style={styles.runAreaBadgeText}>{Math.round(item.area_sqm)} m²</Text>
+              </View>
+            )}
+          </View>
+        )}
+        ListEmptyComponent={null}
+        contentContainerStyle={styles.listContent}
+      />
     </SafeAreaView>
   );
 }
@@ -145,38 +182,61 @@ export default function ProfileScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#09090b' },
   loadingContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  header: {
-    flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 16,
-    borderBottomWidth: 1, borderBottomColor: '#27272a',
+  listContent: { paddingBottom: 24 },
+  bannerWrap: { position: 'relative', height: 160 },
+  bannerImage: { width: '100%', height: '100%', backgroundColor: '#18181b' },
+  bannerOverlay: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(9,9,11,0.6)' },
+  bannerContent: {
+    position: 'absolute', bottom: 0, left: 0, right: 0,
+    flexDirection: 'row', alignItems: 'center', padding: 16,
   },
-  avatar: {
-    width: 56, height: 56, borderRadius: 28, backgroundColor: 'rgba(0,122,255,0.15)',
+  avatarLarge: {
+    width: 52, height: 52, borderRadius: 26, backgroundColor: '#007AFF',
+    justifyContent: 'center', alignItems: 'center', borderWidth: 2, borderColor: '#09090b',
+  },
+  avatarText: { color: '#fff', fontSize: 22, fontWeight: '800' },
+  bannerInfo: { flex: 1, marginLeft: 14 },
+  username: { color: '#f4f4f5', fontSize: 20, fontWeight: '800' },
+  email: { color: '#a1a1aa', fontSize: 13, marginTop: 2 },
+  logoutBtn: {
+    width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255,59,48,0.12)',
     justifyContent: 'center', alignItems: 'center',
   },
-  headerInfo: { flex: 1, marginLeft: 16 },
-  username: { color: '#f4f4f5', fontSize: 20, fontWeight: '700' },
-  email: { color: '#71717a', fontSize: 14, marginTop: 2 },
-  logoutBtn: { padding: 8 },
-  statsRow: { flexDirection: 'row', paddingHorizontal: 16, paddingVertical: 16, gap: 8 },
+  statsGrid: { flexDirection: 'row', paddingHorizontal: 16, paddingTop: 16, gap: 8 },
   statCard: {
-    flex: 1, backgroundColor: '#18181b', borderRadius: 12, padding: 16,
+    flex: 1, backgroundColor: '#18181b', borderRadius: 16, padding: 16,
     alignItems: 'center', borderWidth: 1, borderColor: '#27272a',
   },
-  statValue: { color: '#f4f4f5', fontSize: 18, fontWeight: '700', marginTop: 8 },
-  statLabel: { color: '#71717a', fontSize: 12, marginTop: 4 },
-  sectionTitle: { color: '#f4f4f5', fontSize: 18, fontWeight: '700', paddingHorizontal: 20, paddingTop: 8, paddingBottom: 12 },
-  listContent: { paddingHorizontal: 16, paddingBottom: 16 },
+  statIconWrap: { width: 44, height: 44, borderRadius: 14, justifyContent: 'center', alignItems: 'center' },
+  statValue: { color: '#f4f4f5', fontSize: 18, fontWeight: '800', marginTop: 10 },
+  statLabel: { color: '#71717a', fontSize: 11, marginTop: 4, fontWeight: '600' },
+  motivCard: {
+    margin: 16, backgroundColor: '#18181b', borderRadius: 16, overflow: 'hidden',
+    borderWidth: 1, borderColor: '#27272a',
+  },
+  motivImage: { width: '100%', height: 120, backgroundColor: '#27272a' },
+  motivContent: { padding: 16 },
+  motivTitle: { color: '#f4f4f5', fontSize: 17, fontWeight: '700' },
+  motivSub: { color: '#a1a1aa', fontSize: 13, marginTop: 6, lineHeight: 18 },
+  sectionHeader: {
+    flexDirection: 'row', alignItems: 'center', gap: 8,
+    paddingHorizontal: 20, paddingTop: 20, paddingBottom: 12,
+  },
+  sectionTitle: { color: '#a1a1aa', fontSize: 14, fontWeight: '700', letterSpacing: 0.5 },
   runCard: {
-    backgroundColor: '#18181b', borderRadius: 8, padding: 14, marginBottom: 8,
+    backgroundColor: '#18181b', borderRadius: 12, padding: 14, marginHorizontal: 16, marginBottom: 8,
     flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderColor: '#27272a',
   },
-  runIcon: {
-    width: 36, height: 36, borderRadius: 18, backgroundColor: 'rgba(0,122,255,0.1)',
+  runBadge: {
+    width: 40, height: 40, borderRadius: 12,
     justifyContent: 'center', alignItems: 'center',
   },
   runInfo: { flex: 1, marginLeft: 12 },
-  runDate: { color: '#f4f4f5', fontSize: 14, fontWeight: '500' },
-  runArea: { color: '#a1a1aa', fontSize: 13, marginTop: 2 },
-  emptyContainer: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 40 },
-  emptyText: { color: '#71717a', fontSize: 14, textAlign: 'center' },
+  runDate: { color: '#f4f4f5', fontSize: 14, fontWeight: '600' },
+  runArea: { color: '#71717a', fontSize: 12, marginTop: 3 },
+  runAreaBadge: {
+    backgroundColor: 'rgba(0,122,255,0.1)', paddingHorizontal: 10, paddingVertical: 4,
+    borderRadius: 8,
+  },
+  runAreaBadgeText: { color: '#007AFF', fontSize: 13, fontWeight: '700' },
 });
