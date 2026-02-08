@@ -497,7 +497,7 @@ const styles = StyleSheet.create({
   topControls: { position: 'absolute', top: 0, left: 0, right: 0 },
   topRow: {
     flexDirection: 'row', justifyContent: 'flex-end', paddingHorizontal: 12,
-    paddingTop: simMode ? 24 : 8, gap: 8,
+    paddingTop: 8, gap: 8,
   },
   modeBtn: {
     flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(9,9,11,0.8)',
