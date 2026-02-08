@@ -3,14 +3,13 @@ import { getAuth, initializeAuth, getReactNativePersistence } from 'firebase/aut
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 // Your Firebase configuration
-// Replace with your actual Firebase config from Firebase Console
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY_HERE",
-  authDomain: "runbound.firebaseapp.com",
-  projectId: "runbound",
-  storageBucket: "runbound.appspot.com",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyBkKUFOUnl1VXKw73lWRhOHVA8wAPHqs-M",
+  authDomain: "runbound-d88db.firebaseapp.com",
+  projectId: "runbound-d88db",
+  storageBucket: "runbound-d88db.firebasestorage.app",
+  messagingSenderId: "25848271765",
+  appId: "1:25848271765:web:d183476de05e65a17d5c9c"
 };
 
 // Initialize Firebase
