@@ -106,10 +106,11 @@ class TestAuth:
     
     def test_register_duplicate_email(self, api_client, test_user_1):
         """Test registration fails with duplicate email"""
+        unique_id = str(uuid.uuid4())[:8]
         response = api_client.post(f"{BASE_URL}/api/auth/register", json={
             "email": test_user_1["email"],
             "password": "different123",
-            "username": f"different_{int(time.time())}"
+            "username": f"different_{unique_id}"
         })
         assert response.status_code == 400
         data = response.json()
@@ -118,8 +119,9 @@ class TestAuth:
     
     def test_register_duplicate_username(self, api_client, test_user_1):
         """Test registration fails with duplicate username"""
+        unique_id = str(uuid.uuid4())[:8]
         response = api_client.post(f"{BASE_URL}/api/auth/register", json={
-            "email": f"different_{int(time.time())}@test.com",
+            "email": f"different_{unique_id}@test.com",
             "password": "password123",
             "username": test_user_1["username"]
         })
